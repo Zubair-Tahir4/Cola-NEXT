@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+@source '../components';
+
+:root {
+  --edge: clamp(28px,4.2vw,100px);
+  --top: clamp(22px,4.7vh,66px);
+  --display: 'Anton', Impact, sans-serif;
+  --red: #ff273b;
+  color-scheme: dark;
+}
+html { scrollbar-width: none; background: #0c0002; overscroll-behavior: none; }
+body { margin: 0; font-family: 'Manrope Variable', Arial, sans-serif; color: white; }
+body::-webkit-scrollbar { display:none }
+button { cursor:pointer; color:inherit; touch-action:manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible {outline:2px solid white; outline-offset:5px; border-radius:3px}
+.story {height:800vh; height:800svh}
+.stage {
+  background: radial-gradient(ellipse at 50% 53%,#bc010d,#4a0208 42%,#0b0002 80%);
+  user-select:none;
+}
+.water {
+  background: url('/water.webp') center center / 100% 100% no-repeat;
+  will-change: transform;
+}
+.vignette {background: linear-gradient(180deg,rgb(0 0 0 / .44),transparent 20%,transparent 72%,rgb(8 0 0 / .21) 84%,rgb(8 0 0 / .85))}
+.heading, .finish {
+  position:absolute; inset:50% 0 auto;
+  translate: 0 -50%; height:min(24.8vw, 46vh);
+  width:min(86vw, 168vh); margin:auto;
+  line-height:1; color:#fff8f3;
+}
+.display-type { width:100%; height:100%; fill:currentColor; overflow:visible;
+  font:400 300px var(--display); letter-spacing:-.012em;
+}
+.finish {opacity:0}
+.product {position:absolute; inset:0; pointer-events:none}
+.live {position:absolute; inset:0; opacity:0}
+.product[data-mode=live] .live { opacity:1 }
+.poster { height:100%; width:auto; position:absolute; top:50%; left:50%; translate:-50% -50%; max-width:none }
+.product[data-mode=frames] .poster[src="/poster.webp"] { animation:float 4.5s ease-in-out infinite }
+@keyframes float { 0%,100% {transform:rotate(-.6deg)} 50% {transform:translateY(-.8%) rotate(.6deg)} }
+.site-header, .site-footer { position:absolute; left:var(--edge); right:var(--edge) }
+.site-header {top:var(--top)}
+.brand {width:clamp(85px,7.7vw,136px); transition:transform .3s}
+.brand:hover {transform:rotate(-5deg) scale(1.04)}
+.controls {gap:clamp(26px,2.5vw,46px)}
+.small {font-size:.75rem; line-height:1.25; text-transform:uppercase; font-weight:750; letter-spacing:.14em}
+.sound {gap:12px; min-height:44px; letter-spacing:.1em}
+.sound svg path {transform-origin:center; animation:eq 1.25s ease-in-out alternate infinite paused}
+.sound svg path:nth-child(2n){animation-delay:-.6s}
+.sound svg path:nth-child(3n){animation-delay:-.25s}
+.sound[aria-pressed=true] path {animation-play-state:running}
+@keyframes eq {0% {transform:scaleY(.55)} 45% {transform:scaleY(1.5)} 100% {transform:scaleY(.35)}}
+.sound[aria-pressed=true] svg {color:var(--red)}
+.circle {display:flex; flex-direction:column; justify-content:center; align-items:center; height:50px; width:50px;
+  border:1px solid #ffffff69; border-radius:50%; gap:6px; transition:background .32s,border-color .32s}
+.circle span {height:1.6px; width:21px; background:currentColor; transition:transform .32s}
+.circle:hover { background:#ffffff1f; border-color:#fff }
+.menu:hover span:first-child {transform:translateX(2px)}
+.menu:hover span:last-child {transform:translateX(-2px)}
+.site-footer {bottom:calc(var(--top) - 3px); display:grid; align-items:center; grid-template-columns:1fr auto 1fr}
+.site-footer button {min-height:44px}
+.scene-info {justify-self:start; font-variant-numeric:tabular-nums}
+.counter {font:400 1.52rem var(--display); letter-spacing:.04em}
+.total {font-size:.86rem; color:#efdbd9c9; font-weight:650}
+.meter {position:relative; height:2px; width:clamp(51px,5.3vw,98px); margin:0 13px; background:#ffffff44}
+.meter-fill {position:absolute; inset:0; background:#ff2633; transform-origin:left center; transform:scaleX(.125)}
+.scene-name {margin-left:26px; animation:label-in .42s ease both}
+@keyframes label-in {from {opacity:0; transform:translateY(5px)}}
+.scroll-prompt {display:flex; align-items:center; justify-self:center; gap:13px; letter-spacing:.16em}
+.mouse {position:relative; height:29px; width:18px; border-radius:13px; border:1.5px solid currentColor}
+.mouse i {position:absolute; width:2px; height:6px; border-radius:5px; top:5.2px; left:calc(50% - 1px);
+  background:currentColor; animation:wheel 2.1s infinite cubic-bezier(.19,1,.22,1)}
+@keyframes wheel { from {opacity:0;transform:translateY(-2px)} 20% {opacity:1} 70%,to {opacity:0;transform:translateY(9px)} }
+.about {gap:10px; justify-self:end; color:#ffffffcb; font-size:.875rem; font-weight:550; transition:color .2s}
+.about:hover { color:white }
+.rail {position:absolute; right:calc(var(--edge) * .67 - 20px); top:50%; transform:translateY(-50%); display:grid; justify-items:end}
+.rail button {position:relative; width:40px; height:clamp(25px,3.95vh,42px); display:grid; place-items:center}
+.rail i {box-shadow:0 0 3px #3500009c; position:relative; display:block; background-color:#ffffff75; border-radius:50%; width:5px; height:5px; transition:background-color .3s}
+.rail i::after {content:''; position:absolute; inset:-6px; border:1px solid #ff243b; border-radius:50%; opacity:0; scale:.45; transition:opacity .4s,scale .4s}
+.rail button[aria-current] i {background-color:#ff243b; width:6px; height:6px}
+.rail button[aria-current] i::after {opacity:1; scale:1}
+.rail button:hover i {background-color:white}
+.tip {position:absolute; right:39px; pointer-events:none; border-radius:3px; padding:10px 15px;
+  background:#1b0306; white-space:nowrap; opacity:0; transition:opacity .2s}
+.rail button:focus-visible .tip {opacity:1}
+@media (hover:hover) {.rail button:hover .tip {opacity:1}}
+
+/* Street cricket */
+.grip-haze {background:#0a0000 url("/grip.webp") center center/100% 100% no-repeat; filter:blur(32px); opacity:0}
+.grip,.match,.caption,.film-shade {position:absolute; opacity:0; visibility:hidden}
+.grip {left:50%; top:50%; height:100%; aspect-ratio:1672/941; transform:translate(-50%, -50%);
+  mask-image:linear-gradient(to right, transparent,#000 20% 80%,transparent),linear-gradient(to bottom,transparent,#000 4% 95%,transparent); mask-composite:intersect}
+.reach,.grip-photo {position:absolute; inset:0; width:100%; height:100%}
+.match { inset:0; transform-origin:53% 41%; background:#1f0804 }
+.match img {width:100%; height:100%; object-fit:cover; object-position:57% 34%}
+.sip img {object-position:59% center}
+.film-shade { background:linear-gradient(to right,#10000094,transparent 42%),linear-gradient(180deg,#0005,transparent 20% 74%,#070000a1) }
+.caption {left:7%; top:50%; translate:0 -50%; font:400 min(11vw,20vh)/1 var(--display);
+  letter-spacing:-.014em; text-transform:uppercase; text-shadow:0 4px 42px #37000052}
+.drink {font-size:min(9vw,16vh)}
+/* Project index and credits */
+.panel {margin:0 0 0 auto; background:radial-gradient(ellipse at 95% 95%,#360308,transparent 57%),#100607;
+  color:white; width:min(540px,100vw); height:100%; max-height:none; max-width:none; outline:none; overscroll-behavior:contain}
+.panel[open] {animation:slide-in .4s cubic-bezier(.215,.61,.355,1) both}
+.panel::backdrop {background:#080000ad; backdrop-filter:blur(7px)}
+@keyframes slide-in {from{transform:translateX(100%)}}
+.panel-inner {min-height:100%; padding:var(--top) clamp(30px,4vw,66px) 40px; display:flex; flex-direction:column}
+.panel-head {margin-bottom:5vh}
+.underline-link {padding:14px 0; border-bottom:1px solid #fff7}
+.underline-link:hover {border-color:var(--red)}
+.close {gap:0; position:relative}
+.close span {position:absolute; transform:rotate(45deg)}
+.close span:last-child {transform:rotate(-45deg)}
+.chapter-list {margin:auto 0}
+.chapter-list button {display:flex; width:100%; align-items:center; gap:22px; padding:clamp(9px,1.24vh,18px) 0;
+  font:400 clamp(1.8rem,4.7vh,3rem)/1.15 var(--display); text-transform:uppercase; border-bottom:1px solid #ffffff24;
+  transition:color .25s,padding-left .25s}
+.chapter-list .small {font-family:'Manrope Variable', sans-serif; color:#fffb}
+.chapter-list button:hover {padding-left:10px}
+.chapter-list button[aria-current], .accent {color:#ff4753}
+.credits {margin:auto 0; font-size:1rem; line-height:1.65; color:#eee4e4 }
+.credits h2 {margin:.4em 0; font:400 clamp(3.5rem,8.5vh,6.5rem)/1 var(--display); text-transform:uppercase; color:white}
+.credits p+p {margin-top:1rem}
+.author {border-top:1px solid #fff3; margin-top:2.5rem; padding-top:1.8rem}
+.author h3 {font-size:1.4rem; font-weight:750}
+.author p {font-size:.94rem; color:#e4c6c7}
+
+/* Keep the wordmark legible on portrait screens by moving it above the can. */
+@media (max-aspect-ratio: 7/5) {
+  .heading, .finish {width:88vw}
+  .display-type text:first-child {transform:scaleX(.92)}
+  .display-type text:last-child {transform:translateX(80px) scaleX(.92)}
+}
+@media (max-aspect-ratio: 11/10) {
+  .scene-name {display:none}
+  .heading,.finish {width:min(83vw,82vh); top:26%; height:min(27vw,22vh)}
+  .display-type text:first-child {transform:scaleX(1.19)}
+  .display-type text:last-child {transform:translateX(-188px) scaleX(1.19)}
+  .product {
+    inset:18% 0 6%;
+    mask-image:linear-gradient(to bottom,transparent 0,#000 8% 89%,transparent);
+  }
+  .grip {top:56%; height:76%}
+  .water {background-size:145% 100%}
+  .rail {right:calc(var(--edge) - 20px)}
+  .caption {top:auto; bottom:15%; left:var(--edge); translate:0 0; font-size:min(17vw,11vh)}
+  .film-shade {background:linear-gradient(180deg,#0009,transparent 18% 58%,#090001de)}
+}
+@media (max-width:760px) {
+  :root {--edge:6vw; --top:clamp(17px,4vh,36px)}
+  .water {background-size:161% 100%; background-position:center bottom}
+  .circle {width:43px; height:43px}
+  .circle span {width:18px}
+  .controls {gap:18px}
+  .small {font-size:.75rem; letter-spacing:.08em}
+  .sound {gap:8px}
+  .sound svg {width:22px}
+  .brand {width:77px}
+  .scene-name {display:none}
+  .counter {font-size:1.3rem}
+  .meter {width:30px; margin:0 9px}
+  .total {font-size:.8rem}
+  .about {font-size:.75rem; gap:6px}
+  .about svg {width:17px}
+  .scroll-prompt {font-size:0; gap:0; width:44px}
+  .site-footer {bottom:calc(env(safe-area-inset-bottom,0px) + 2.1vh)}
+  .rail button {height:clamp(25px,3.6vh,32px)}
+  .rail i {width:4px; height:4px}
+  .rail i:after {inset:-5px}
+}
+@media (max-aspect-ratio: 3/4) {
+  .heading,.finish {top:24%; width:88vw; height:32vw}
+  .product {inset:23% 0 5%}
+  .grip {top:59%; height:72%}
+  .match img {object-position:58% 50%}
+  .sip img {object-position:58% center}
+  .rail {top:58%}
+}
+@media (max-aspect-ratio: 1/2) {
+  .product {inset:24% 0 7%}
+  .grip {top:58.5%; height:69%}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  :root {--top:16px}
+  .rail button {height:22px}
+  .brand {width:66px}
+  .circle {width:42px; height:42px}
+  .site-footer {bottom:10px}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none !important; transition:none !important}
+}
+@media (max-aspect-ratio:11/10) {
+  .grip {mask-image:linear-gradient(to bottom,transparent,#000 7% 94%,transparent)}
+  .rail {opacity:calc(1 - .65 * var(--macro,0))}
+}
+
+/* The wrist enters from the edge and the center of the palm sits
+   directly behind the projected foot of the 3D model. */
+.palm {position:absolute; inset:0; opacity:0; visibility:hidden; pointer-events:none}
+.waiting-hand {position:absolute; left:50%; top:50%; height:47%; aspect-ratio:3/1; translate:-34% -55%;
+  mask-image:linear-gradient(to right,#000 93%,transparent)}
+.waiting-hand img {height:100%; width:100%; filter:brightness(.84) saturate(.93)}
+.contact-shadow {position:absolute; left:34%; top:55%; width:19%; height:19%; translate:-50% -50%;
+  background:radial-gradient(ellipse,#130000 0%,#220000c4 37%,transparent 69%)}
+@media (max-aspect-ratio: 11/10) {
+  .product {
+    transform:translateY(calc(-8% * var(--catch,0))) scale(calc(1 + .1 * var(--catch,0)));
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "cola-next-pakistan",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "start": "serve out",
+    "test": "node scripts/test.mjs",
+    "prebuild": "node scripts/restore-frames.mjs",
+    "predev": "node scripts/restore-frames.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@fontsource/anton": "^5.2.5",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.13.0",
+    "next": "^16.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.184.0",
+    "playwright": "^1.66.1",
+    "serve": "^14.2.4",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3"
+  }
+}
